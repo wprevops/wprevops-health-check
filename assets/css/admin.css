@@ -1,0 +1,479 @@
+/**
+ * WPRevOps Health Check admin styles.
+ *
+ * @package WPRevOps\HealthCheck
+ */
+
+.wprhc,
+.wprhc-widget {
+	--wprhc-good: #00a32a;
+	--wprhc-warning: #dba617;
+	--wprhc-critical: #d63638;
+	--wprhc-info: #2271b1;
+	--wprhc-muted: #646970;
+	--wprhc-border: #dcdcde;
+}
+
+.wprhc {
+	max-width: 1000px;
+}
+
+.wprhc-title__by {
+	color: var(--wprhc-muted);
+	font-size: 13px;
+	font-weight: 400;
+	margin-left: 6px;
+}
+
+.wprhc .nav-tab-wrapper {
+	margin-bottom: 20px;
+}
+
+.wprhc-card {
+	background: #fff;
+	border: 1px solid var(--wprhc-border);
+	border-radius: 8px;
+	margin: 0 0 20px;
+	padding: 20px 24px;
+}
+
+.wprhc-card h2 {
+	margin-top: 0;
+}
+
+.wprhc-muted {
+	color: var(--wprhc-muted);
+}
+
+.wprhc-actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.wprhc-actions .dashicons {
+	font-size: 16px;
+	height: 16px;
+	vertical-align: text-bottom;
+	width: 16px;
+}
+
+/* First run */
+.wprhc-first-run {
+	max-width: 720px;
+}
+
+.wprhc-first-run > p {
+	font-size: 14px;
+}
+
+.wprhc-consent {
+	background: #f6f7f7;
+	border-radius: 6px;
+	margin: 16px 0;
+	padding: 12px 16px;
+}
+
+.wprhc-consent legend {
+	font-weight: 600;
+	padding: 12px 0 4px;
+}
+
+.wprhc-consent label {
+	display: flex;
+	gap: 8px;
+	line-height: 1.5;
+	margin: 8px 0;
+}
+
+.wprhc-consent input[type="checkbox"] {
+	flex: none;
+	margin-top: 3px;
+}
+
+/* Progress */
+.wprhc-progress {
+	margin-top: 12px;
+	max-width: 480px;
+}
+
+.wprhc-progress[hidden] {
+	display: none;
+}
+
+.wprhc-progress__bar {
+	background: #f0f0f1;
+	border-radius: 999px;
+	height: 8px;
+	overflow: hidden;
+}
+
+.wprhc-progress__bar span {
+	background: var(--wprhc-info);
+	display: block;
+	height: 100%;
+	transition: width 0.3s ease;
+	width: 0;
+}
+
+.wprhc-progress__label {
+	color: var(--wprhc-muted);
+	margin: 6px 0 0;
+}
+
+/* Score ring */
+.wprhc-ring {
+	flex: none;
+	position: relative;
+}
+
+.wprhc-ring svg {
+	display: block;
+}
+
+.wprhc-ring circle {
+	fill: none;
+	stroke-width: 10;
+}
+
+.wprhc-ring__track {
+	stroke: #f0f0f1;
+}
+
+.wprhc-ring__value {
+	stroke: var(--wprhc-ring, #dba617);
+	stroke-linecap: round;
+}
+
+.wprhc-grade-a { --wprhc-ring: #00a32a; }
+.wprhc-grade-b { --wprhc-ring: #4ab866; }
+.wprhc-grade-c { --wprhc-ring: #dba617; }
+.wprhc-grade-d { --wprhc-ring: #e26f1b; }
+.wprhc-grade-f { --wprhc-ring: #d63638; }
+
+.wprhc-ring__label {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	inset: 0;
+	justify-content: center;
+	line-height: 1;
+	position: absolute;
+	text-align: center;
+	align-content: center;
+}
+
+.wprhc-ring__score {
+	color: #1d2327;
+	font-size: 2.6em;
+	font-weight: 700;
+}
+
+.wprhc-ring__max {
+	color: var(--wprhc-muted);
+	font-size: 1em;
+	margin-left: 2px;
+}
+
+.wprhc-ring__grade {
+	color: var(--wprhc-ring);
+	flex-basis: 100%;
+	font-size: 0.95em;
+	font-weight: 600;
+	margin-top: 6px;
+}
+
+/* Score card */
+.wprhc-scorecard {
+	align-items: center;
+	display: flex;
+	gap: 28px;
+}
+
+.wprhc-scorecard__headline {
+	font-size: 18px;
+	font-weight: 600;
+	margin: 0 0 6px;
+}
+
+.wprhc-scorecard__counts {
+	font-size: 14px;
+	margin: 0 0 4px;
+}
+
+.wprhc-scorecard__date {
+	color: var(--wprhc-muted);
+	margin: 0 0 12px;
+}
+
+/* Top fixes */
+.wprhc-top__list {
+	list-style: none;
+	margin: 0 0 16px;
+	padding: 0;
+}
+
+.wprhc-top__item {
+	align-items: flex-start;
+	border-bottom: 1px solid #f0f0f1;
+	display: grid;
+	gap: 12px;
+	grid-template-columns: 24px 1fr auto;
+	margin: 0;
+	padding: 12px 0;
+}
+
+.wprhc-top__item:last-child {
+	border-bottom: 0;
+}
+
+.wprhc-top__title {
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wprhc-top__item p {
+	color: var(--wprhc-muted);
+	margin: 4px 0 0;
+}
+
+.wprhc-top__penalty {
+	color: var(--wprhc-muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Status colours */
+.wprhc-status-good .dashicons { color: var(--wprhc-good); }
+.wprhc-status-warning .dashicons { color: var(--wprhc-warning); }
+.wprhc-status-critical .dashicons { color: var(--wprhc-critical); }
+.wprhc-status-info .dashicons { color: var(--wprhc-info); }
+.wprhc-status-skipped .dashicons { color: var(--wprhc-muted); }
+
+/* Check list */
+.wprhc-group h2 {
+	font-size: 1.2em;
+	margin: 28px 0 10px;
+}
+
+.wprhc-list {
+	background: #fff;
+	border: 1px solid var(--wprhc-border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.wprhc-check + .wprhc-check {
+	border-top: 1px solid #f0f0f1;
+}
+
+.wprhc-check summary {
+	align-items: center;
+	cursor: pointer;
+	display: grid;
+	gap: 12px;
+	grid-template-columns: 20px minmax(160px, 220px) 1fr auto;
+	list-style: none;
+	padding: 14px 20px;
+}
+
+.wprhc-check summary::-webkit-details-marker {
+	display: none;
+}
+
+.wprhc-check summary:hover,
+.wprhc-check summary:focus-visible {
+	background: #f6f7f7;
+}
+
+.wprhc-check summary:focus-visible {
+	box-shadow: inset 0 0 0 2px var(--wp-admin-theme-color, #2271b1);
+	outline: 0;
+}
+
+.wprhc-check__name {
+	font-weight: 600;
+}
+
+.wprhc-check__summary {
+	color: #3c434a;
+}
+
+.wprhc-check__badge {
+	border-radius: 999px;
+	font-size: 12px;
+	padding: 2px 10px;
+	white-space: nowrap;
+}
+
+.wprhc-status-good .wprhc-check__badge { background: #edfaef; color: #00450c; }
+.wprhc-status-warning .wprhc-check__badge { background: #fcf9e8; color: #614200; }
+.wprhc-status-critical .wprhc-check__badge { background: #fcf0f1; color: #8a2424; }
+.wprhc-status-info .wprhc-check__badge { background: #f0f6fc; color: #0a4b78; }
+.wprhc-status-skipped .wprhc-check__badge { background: #f0f0f1; color: #50575e; }
+
+.wprhc-check__body {
+	border-top: 1px dashed #f0f0f1;
+	padding: 4px 20px 16px 52px;
+}
+
+.wprhc-check__body h3 {
+	font-size: 13px;
+	margin: 14px 0 6px;
+}
+
+.wprhc-check__body ul {
+	list-style: disc;
+	margin: 0 0 0 18px;
+}
+
+.wprhc-check__body li {
+	margin-bottom: 2px;
+	overflow-wrap: anywhere;
+}
+
+/* Expert box */
+.wprhc-expert {
+	align-items: center;
+	background: #f0f6fc;
+	border-color: #c5d9ed;
+	display: flex;
+	gap: 20px;
+	justify-content: space-between;
+	margin-top: 28px;
+}
+
+.wprhc-expert h2 {
+	margin-bottom: 4px;
+}
+
+.wprhc-expert p {
+	margin: 0;
+}
+
+.wprhc-expert .button {
+	flex: none;
+}
+
+.wprhc-footnote {
+	color: var(--wprhc-muted);
+	font-size: 12px;
+}
+
+.wprhc-print-header {
+	display: none;
+}
+
+/* Dashboard widget */
+.wprhc-widget {
+	align-items: center;
+	display: flex;
+	gap: 16px;
+}
+
+.wprhc-widget .wprhc-ring__score {
+	font-size: 1.7em;
+}
+
+.wprhc-widget .wprhc-ring__max {
+	font-size: 0.8em;
+}
+
+.wprhc-widget .wprhc-ring__grade {
+	font-size: 0.8em;
+	margin-top: 3px;
+}
+
+.wprhc-widget p {
+	margin: 0 0 6px;
+}
+
+.wprhc-widget__counts {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+@media screen and (max-width: 782px) {
+	.wprhc-scorecard,
+	.wprhc-expert {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.wprhc-check summary {
+		grid-template-columns: 20px 1fr;
+	}
+
+	.wprhc-check__summary {
+		grid-column: 2;
+	}
+
+	.wprhc-check__badge {
+		display: none;
+	}
+
+	.wprhc-check__body {
+		padding-left: 20px;
+	}
+}
+
+/* Print / Save as PDF */
+@media print {
+	#adminmenumain,
+	#wpadminbar,
+	#wpfooter,
+	#screen-meta,
+	#screen-meta-links,
+	.notice,
+	.update-nag,
+	.wprhc-no-print,
+	.wprhc .wprhc-actions,
+	.wprhc-progress,
+	.wprhc-expert {
+		display: none !important;
+	}
+
+	#wpcontent,
+	#wpbody-content {
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	html.wp-toolbar {
+		padding-top: 0 !important;
+	}
+
+	body,
+	#wpwrap,
+	#wpcontent {
+		background: #fff !important;
+	}
+
+	.wprhc {
+		max-width: none;
+	}
+
+	.wprhc-print-header {
+		color: var(--wprhc-muted);
+		display: block;
+		margin-bottom: 12px;
+	}
+
+	.wprhc-card,
+	.wprhc-list,
+	.wprhc-check {
+		break-inside: avoid;
+	}
+
+	.wprhc-check summary {
+		grid-template-columns: 20px 180px 1fr auto;
+	}
+
+	.wprhc-ring,
+	.wprhc-check__badge {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+}
